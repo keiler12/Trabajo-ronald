@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Taller: Formulario Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="card">
+    <div class="contenedorPrincipal" role="region" aria-labelledby="tituloForm">
+      <form id="formulario" novalidate aria-labelledby="tituloForm" autocomplete="on">
+        <h2 id="tituloForm">Crea tu Cuenta</h2>
+        <p class="card-subtitle">Regístrate para acceder a todas las funciones.</p>
+
+        <div class="datos-entrada">
+          <label for="nombreUsuario">Nombre de Usuario</label>
+          <input name="nombreUsuario" type="text" id="nombreUsuario" placeholder="Ej: keiler_papa" required minlength="4" autocomplete="username">
+          <span class="mensajeError">El usuario debe tener al menos 4 caracteres.</span>
+        </div>
+
+        <div class="datos-entrada">
+          <label for="correo">Correo Electrónico</label>
+          <input name="correo" type="email" id="correo" placeholder="tupapa@correo.com" required autocomplete="email">
+          <span class="mensajeError">Ingresa un correo electrónico válido.</span>
+        </div>
+
+        <div class="datos-entrada">
+          <label for="contrasena">Contraseña</label>
+          <input name="contrasena" type="password" id="contrasena" required
+                 pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$" autocomplete="new-password">
+          <span class="mensajeError">Mínimo 8 caracteres, incluyendo letras y números.</span>
+          <div class="nivelSeguridad">
+            <div id="nivel-seguridad" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <button type="submit" id="botonenviar">Registrarme</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
